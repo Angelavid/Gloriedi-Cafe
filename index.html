@@ -4,19 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gloriedi Cafe</title>
+    <meta name="description" content="Gloriedi Cafe: café venezolano seleccionado y tostado artesanalmente, catálogo de productos, carrito de compras y contacto.">
+    <meta name="keywords" content="Gloriedi Cafe, café venezolano, espresso, cappuccino, tienda de café">
     
     <link rel="stylesheet" href="styles.css">
     <!-- esto es google fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script defer src="script.js"></script>
 
 </head>
 
 <body>
     <header class="header">
         <div class="logo">
-            <h1>☕ Gloriedi Cafe</h1>
+            <h1 id="titulo-logo">☕ Gloriedi Cafe</h1>
         </div>
         <nav class="nav">
             <ul>
@@ -24,6 +28,17 @@
                 <li><a href="#productos">Productos</a></li>
                 <li><a href="#resenas">Reseñas</a></li>
                 <li><a href="#contacto">Contacto</a></li>
+                <li>
+                    <button id="btn-navidad" class="boton">
+                        <span class="material-symbols-outlined">park</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="carrito" id="btn-carrito" aria-label="Abrir carrito de compras">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        <span id="contador-carrito">0</span>
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
@@ -41,7 +56,7 @@
         
         <section class="seccion" id="producto" >
             <h2 id="productos">Nuestros productos</h2>
-            <div class="contenedor-productos">
+            <div class="contenedor-productos" id="productos-api">
                 <article class="card-producto">
                     <img src="https://phantom-expansion.unidadeditorial.es/56abe427273c0094795087393a014c55/resize/660/f/webp/assets/multimedia/imagenes/2024/03/25/17113331431903.jpg" alt="Estandar">
                     <h2 style="font-family:Verdana, Geneva, Tahoma, sans-serif">Cafe Estandar</h2>
@@ -53,6 +68,8 @@
                         de cada quien. Se trata de un café con un sabor más asentado, 
                         sin espuma. Se trata de la versión más genuina de esta bebida.</p>-->
                     <span class="precio">1500$</span>
+                    <button class="add">Agregar al carrito</button>
+                    
                 </article>
                 
 
@@ -70,6 +87,7 @@
                         la diferencia es que cada uno de ellos cuenta con una mayor cantidad de 
                         café y agua. De modo que el sabor también será más fuerte y amargo.</p>--> 
                     <span class="precio">2000$</span>
+                    <button class="add">Agregar al carrito</button>
                 </article>
                 
 
@@ -82,6 +100,7 @@
                         normal de café molido, solo que con la mitad de agua. En el 
                         paladar se aprecia menos amargo que un Espresso.</p>-->
                     <span class="precio">2500$</span>
+                    <button class="add">Agregar al carrito</button>
                 </article>
                 
 
@@ -92,7 +111,8 @@
                  <!--  <p>El café Espresso Macchiato es un Espresso al que se le añade una capa superior de 
                         espuma de leche, de modo que se puedan apreciar tres niveles diferentes: el del café, 
                         el de la espuma del Espress y el de la leche al vapor.</p>--> 
-                    <span class="precio">2550$</span>                        
+                    <span class="precio">2550$</span>   
+                    <button class="add">Agregar al carrito</button>                     
 
                 </article>
                 
@@ -108,6 +128,7 @@
                         adecuado entre ellas. Para los italianos, siempre se debe tomar 
                         antes del mediodía, no después.</p>-->
                     <span class="precio">2500$</span>
+                    <button class="add">Agregar al carrito</button>
                 
                 </article>
 
@@ -116,6 +137,7 @@
                     <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif;">Cafe Flat White</h2>
                     <p style="font-family: cursive;">Una suave y sedosa mezcla de espresso con leche texturizada fina, diseñada para destacar las notas más sutiles y dulces del grano.</p>
                     <span class="precio">3000$</span>
+                    <button class="add">Agregar al carrito</button>
                 </article>
                 
             </div>
@@ -125,7 +147,7 @@
         <hr>
 
         <section class="seccion" id="resenas">
-            <h2>Opiniones de nuestros clientes</h2>           
+            <h2 id="reseñas-logo">Opiniones de nuestros clientes</h2>           
             <div class="resenas-grid" id="resena">
                 <article class="card-resena">
                     <p>"El mejor Cappuccino de la ciudad sin ningun tipo de dudas lo volveria a probar"</p>
@@ -149,9 +171,23 @@
 
        
     </main>
+    
+    <!--Panel de carrito de compras-->
+
+    <section id="panel-carrito" class="panel-carrito" aria-label="Carrito de compras" style="display: none;">
+    <h2>Tu Carrito</h2>
+        <div id="lista-carrito"></div>
+        <p>Total: <strong id="total-carrito">$0</strong></p>
+        <button type="button" id="btn-simular-compra">Simular compra</button>
+        <button type="button" id="btn-vaciar-carrito">Vaciar carrito</button>
+        <p id="mensaje-carrito"></p>
+    </section>
+
+    <!--Seccion de contacto con formspree-->
+    
 
     <section id="contacto" class="seccion contacto">
-        <h2>Envianos tu Consulta</h2>
+        <h2 id="contacto-logo">Envianos tu Consulta</h2>
         
         <form action="https://formspree.io/f/xyekkjad" method="post" class="form-contacto">
             <div>
@@ -161,14 +197,16 @@
             <br>
             <div>
                 <label for="email">E-mail</label>
-                <input type="email" email="Correo electronico" id="email" placeholder="Ingrese su E-mail" required>
+                <input type="email" name="Correo electronico" id="email" placeholder="Ingrese su E-mail" required>
             </div>
             <div>
                 <label for="mensaje">Mensaje</label>
                 <textarea name="mensaje" id="mensaje" required placeholder="¿En que podemos ayudarle?"></textarea>
             </div>
             <br>
-            <button type="submit">Enviar</button>
+            <button type="submit" class="enviar">Enviar</button>
+            <p id="mensaje-formulario"></p>
+            
 
         </form>
     
@@ -178,6 +216,7 @@
         <p>&copy; 2026. Gloriedi Cafe. Todos los derechos reservados. </p>
     </footer>
 
-   
+
+
 </body>
 </html>
