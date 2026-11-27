@@ -154,7 +154,7 @@ if (btnSimularCompra) {
         }
         carrito = [];
         renderizarCarrito();
-        mensajeCarrito.textContent = "¡Compra simulada con éxito! Gracias por elegir Gloriedi Cafe.";
+        mensajeCarrito.textContent = "¡Su compra ha sido un exito! Gracias por elegir Gloriedi Cafe.";
     });
 }
 
